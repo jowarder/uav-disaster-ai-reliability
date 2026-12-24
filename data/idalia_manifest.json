@@ -1,0 +1,17 @@
+{
+  "sha": "5b7d32ca39ec441edcf79390c04ff61a34763417",
+  "siblings": [
+    {
+      "rfilename": "test/annotations/UAS/building_damage_assessment/20230830-SteinhatcheeRiver.geo.tif.json"
+    },
+    {
+      "rfilename": "test/annotations/UAS/building_damage_assessment/20230831-Jena-SteinhatcheeRiverSouth.geo.tif.json"
+    },
+    {
+      "rfilename": "test/imagery/UAS/20230830-SteinhatcheeRiver.geo.tif"
+    },
+    {
+      "rfilename": "test/imagery/UAS/20230831-Jena-SteinhatcheeRiverSouth.geo.tif"
+    }
+  ]
+}

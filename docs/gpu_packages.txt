@@ -1,0 +1,9 @@
+matplotlib==3.11.2
+numpy==2.5.4
+opencv-python-headless==5.1.0.95
+pandas==3.1.2
+rasterio==1.5.2
+segmentation_models_pytorch==0.5.0
+shapely==2.2.0
+torch==2.15.0+cu132
+torchvision==0.29.2+cu132

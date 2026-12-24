@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this research software if you use it."
+type: software
+title: "Evaluating AI Reliability in UAV-Based Building Damage Assessment for Disaster Resilience and Emergency Response"
+authors:
+  - family-names: Jowarder
+    given-names: Rafiul Azim
+    affiliation: Lamar University
+    orcid: "https://orcid.org/0009-0004-2331-4472"
+  - family-names: Jerez
+    given-names: Sheryll
+    affiliation: Stephen F. Austin State University
+  - family-names: Zhang
+    given-names: Yanli
+    affiliation: Stephen F. Austin State University
+license: MIT
