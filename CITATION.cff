@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite this research software if you use it."
 type: software
-title: "Evaluating AI Reliability in UAV-Based Building Damage Assessment for Disaster Resilience and Emergency Response"
+title: "When higher mean IoU conceals lower recall of severe building damage in AI-based UAV mapping after hurricanes"
 authors:
   - family-names: Jowarder
     given-names: Rafiul Azim
@@ -13,4 +13,7 @@ authors:
   - family-names: Zhang
     given-names: Yanli
     affiliation: Stephen F. Austin State University
+  - family-names: Shafikuzzaman
+    given-names: Md
+    affiliation: Tennessee Tech University
 license: MIT

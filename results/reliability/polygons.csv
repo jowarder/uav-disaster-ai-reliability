@@ -1,0 +1,10 @@
+mask,omissions,changed
+dilate2,9,1
+dilate5,9,1
+erode2,8,0
+erode5,8,0
+native,8,0
+shift-5_0,8,0
+shift0_-5,8,0
+shift0_5,9,1
+shift5_0,9,1

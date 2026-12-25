@@ -1,34 +1,40 @@
-# Evaluating AI Reliability in UAV-Based Building Damage Assessment for Disaster Resilience and Emergency Response
+# When higher mean IoU conceals lower recall of severe building damage in AI-based UAV mapping after hurricanes
 
-[Rafiul Azim Jowarder](https://orcid.org/0009-0004-2331-4472) · Lamar University  
-Sheryll Jerez and Yanli Zhang · Stephen F. Austin State University
+Rafiul Azim Jowarder, Sheryll Jerez, Yanli Zhang and Md Shafikuzzaman
 
-Evaluating the reliability of AI-based building damage assessment using UAV imagery for disaster resilience and emergency response. Includes reproducible experiments on semantic segmentation, contextual vulnerability, geographic generalization, and cross-disaster validation using RescueNet and CRASAR-U-DROIDs.
+This repository contains analysis code and derived data for a UAV damage mapping study on Hurricane Michael (RescueNet) and Hurricane Idalia (CRASAR-U-DROIDs). The original SegFormer-B2 downgrade test was inconclusive. The subsequent comparisons below are exploratory.
 
-How often does a damage map lose a building label, and how often does it assign a lower severity? This repository examines those errors on Hurricane Michael UAV imagery and tests frozen SegFormer models on known Hurricane Idalia footprints.
+## Main results
 
-## Reproduce the statistical results
+Blur minus noise in percentage points on 450 frames at global SSIM 0.85, averaged over three fits and four pairs. Limits use a paired 200 m spatial bootstrap with Bonferroni adjustment across the six contrasts.
 
-Use a fresh Python environment and run these commands from the repository root. The first command installs the analysis dependencies. The second recomputes eight tables from published intermediate counts and checks exact numerical agreement. No GPU or imagery download is required.
+| Model | Mean IoU | Severe recall |
+|---|---:|---:|
+| SegFormer-B2 | +1.94 [0.24, 3.60] | −3.34 [−7.27, 0.77] |
+| U-Net | +5.46 [3.15, 7.76] | −14.87 [−19.72, −9.77] |
+| DeepLabV3+ | +8.82 [6.35, 10.91] | −10.44 [−15.54, −6.46] |
+
+![Differences in mean IoU and severe recall](figures/recall_contrast.png)
+
+The reversal did not hold consistently for the western subset. At 500 m the adjusted SegFormer-B2 mIoU interval also crossed zero. The external audit involved 28 severe footprints in two scenes. Raising required building coverage from 25% to 75% increased omissions from 3 to 20. Inspection yields are simulations using known polygons.
+
+## Reproduce the letter
+
+Use a fresh environment from the repository root. The following CPU workflow uses included counts. It overwrites derived files, so run it in a copy.
 
 ~~~sh
 python -m pip install -r requirements.txt
 python experiments/reproduce.py
+python experiments/reliability.py
+python experiments/check_letter.py
+python experiments/letter_figures.py
 ~~~
 
-## Findings
-
-Mean intersection over union (%) across three fits on 450 Michael images at global SSIM 0.85 for the two degraded inputs.
-
-| Model | Clean | Blur | Noise |
-|---|---:|---:|---:|
-| SegFormer-B2 | 63.67 | 61.01 | 58.92 |
-| U-Net | 61.32 | 51.28 | 46.23 |
-| DeepLabV3+ | 61.10 | 53.45 | 44.61 |
-
-The primary downgrade contrast was inconclusive. Changing only the surroundings altered some pixel predictions. The spatial intervals for the outside-only contrast included zero for all three architectures. None of the 28 severe Idalia footprints switched omission status in that comparison. A simulated review of 138 of 687 known footprints found 13 severe cases by mean severe probability. These are experimental results from two hurricanes. Field impact has not been evaluated.
-
-![Simulated inspections of Idalia footprints](figures/inspection_prioritization.png)
+- Table 1 uses the first pair and clean scores in [rates.csv](results/segmentation/rates.csv). The original primary test and sensitivity results are archived in contrast.csv and sensitivity.csv in the same directory.
+- Table 2 and Figures 1–2 use [contrasts.csv](results/reliability/contrasts.csv). Filter block 200 and sample four for four-pair estimates. The matched_ssim and matched_psnr rows use the first pair on the same 442 images. The west rows use 150 frames. Figures show percentage-point differences.
+- Figure 3 uses [coverage.csv](results/reliability/coverage.csv) and [ranking.csv](results/external_validation/ranking.csv). Only mean and disagreement are plotted. Polygon sensitivity is summarised in [polygons.csv](results/reliability/polygons.csv).
+- The original 2,000-draw intervals and the exploratory 12,000-draw intervals refer to different analyses. The latter use a multinomial spatial cell resample. Only the six four-pair contrasts receive adjustment within each grid size. Other limits are marginal. The analysis conditions on fitted models and observed perturbations.
+- Diagnostic context edits and earlier exploratory analyses are retained for transparency. No field response outcomes were measured.
 
 ## Explore
 
