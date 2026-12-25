@@ -1,4 +1,4 @@
-# When higher mean IoU conceals lower recall of severe building damage in AI-based UAV mapping after hurricanes
+# Higher mean IoU, lower severe recall: an AI reliability audit of U.S. post-hurricane UAV damage mapping
 
 Rafiul Azim Jowarder, Sheryll Jerez, Yanli Zhang and Md Shafikuzzaman
 
@@ -46,4 +46,6 @@ python experiments/letter_figures.py
 
 ## Citation and rights
 
-Use [CITATION.cff](CITATION.cff) for citation metadata. The [MIT license](LICENSE) covers original software. Third-party materials and dataset-derived records retain their applicable terms. AI assistance was used for experimental design, implementation, analysis and documentation.
+Use [CITATION.cff](CITATION.cff) for citation metadata. The [MIT license](LICENSE) covers original software. Third-party materials and dataset-derived records retain their applicable terms.
+
+OpenAI ChatGPT was used to assist with scientific-programming code, Matplotlib plotting scripts and language editing of author-written text. The authors reviewed every output, verified all numerical and analytical results, and take full responsibility for the content.

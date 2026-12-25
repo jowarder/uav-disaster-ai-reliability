@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Please cite this research software if you use it."
 type: software
-title: "When higher mean IoU conceals lower recall of severe building damage in AI-based UAV mapping after hurricanes"
+title: "Higher mean IoU, lower severe recall: an AI reliability audit of U.S. post-hurricane UAV damage mapping"
 authors:
   - family-names: Jowarder
     given-names: Rafiul Azim
@@ -16,4 +16,5 @@ authors:
   - family-names: Shafikuzzaman
     given-names: Md
     affiliation: Tennessee Tech University
+    orcid: "https://orcid.org/0009-0007-2623-5034"
 license: MIT
